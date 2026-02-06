@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์อนุรักษ์ช้างไทย - ท่องเที่ยวลำปาง</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Reset & Variables --- */
+        :root {
+            --primary-color: #8B4513; /* SaddleBrown */
+            --secondary-color: #D2691E; /* Chocolate */
+            --accent-color: #556B2F; /* OliveGreen */
+            --bg-color: #FDFBF7; /* Off-white paper color */
+            --text-color: #333;
+            --white: #fff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--secondary-color);
+        }
+
+        /* --- Hero Section --- */
+        .detail-hero {
+            /* Placeholder gradient if image fails, nice overlay */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/changthai0.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .detail-hero h2 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- Content Layouts --- */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        /* Reverse layout for alternating look */
+        .content-wrapper.reverse {
+            direction: rtl; /* Trick to swap columns visually */
+        }
+        .content-wrapper.reverse > * {
+            direction: ltr; /* Reset text direction */
+        }
+
+        .content-text h2, .content-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Cards & Info Boxes --- */
+        .info-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary-color);
+            margin: 40px 0;
+        }
+
+        .info-box.tip-box {
+            background-color: #FFF3E0;
+            border-left-color: #FF9800;
+        }
+
+        .info-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .info-box ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .info-box ul li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- Program Details --- */
+        .program-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2c2c2c;
+            color: #ddd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+
+            .content-wrapper, .content-wrapper.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+
+            .detail-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .content-image {
+                order: -1; /* Image always on top on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html"><h1>🐘 ลำปางเมืองรถม้า</h1></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="wat-phra-that.html">วัดพระธาตุฯ</a></li>
+                    <li><a href="kad-kong-ta.html">กาดกองต้า</a></li>
+                    <li><a href="elephant-center.html" class="active">ศูนย์อนุรักษ์ช้าง</a></li>
+                    <li><a href="contact.html">ติดต่อเรา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="detail-hero">
+        <div class="container">
+            <h2>ศูนย์อนุรักษ์ช้างไทย</h2>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            
+            <div class="content-wrapper">
+                <div class="content-text">
+                    <h2>เกี่ยวกับศูนย์อนุรักษ์ช้างไทย</h2>
+                    <p>ศูนย์อนุรักษ์ช้างไทย (Thai Elephant Conservation Center - TECC) เป็นศูนย์อนุรักษ์ช้างไทยแห่งชาติที่ใหญ่ที่สุดในประเทศไทย ก่อตั้งขึ้นเมื่อปี พ.ศ. 2536</p>
+                    <br>
+                    <p>ศูนย์แห่งนี้มีพันธกิจในการอนุรักษ์และดูแลช้างไทย รวมถึงการศึกษาวิจัย การรักษาพยาบาล และการให้ความรู้แก่สาธารณชนเกี่ยวกับช้างไทย เป็นแหล่งเรียนรู้ที่สำคัญสำหรับผู้ที่สนใจเกี่ยวกับช้าง</p>
+                </div>
+                <div class="content-image">
+                    <img src="images/changthai01.jpeg" alt="ศูนย์อนุรักษ์ช้างไทย" style="background-color: #ddd; min-height: 250px;">
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>🐘 กิจกรรมที่น่าสนใจ</h3>
+                <ul>
+                    <li><strong>การแสดงของช้าง:</strong> ชมความฉลาดและทักษะของช้างไทย</li>
+                    <li><strong>โรงพยาบาลช้าง:</strong> เรียนรู้การรักษาพยาบาลช้าง</li>
+                    <li><strong>โรงเรียนฝึกช้าง:</strong> ชมการฝึกช้างและควาญช้าง</li>
+                    <li><strong>อาบน้ำช้าง:</strong> ร่วมกิจกรรมอาบน้ำช้างในแม่น้ำ</li>
+                    <li><strong>ให้อาหารช้าง:</strong> ให้อาหารช้างด้วยตัวเอง</li>
+                    <li><strong>พิพิธภัณฑ์ช้าง:</strong> เรียนรู้ประวัติและความสำคัญของช้างไทย</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">โปรแกรมท่องเที่ยวแนะนำ</h2>
+
+            <div class="content-wrapper program-card">
+                <div class="content-image">
+                    <img src="images/changthai1.jpg" alt="การแสดงช้าง" style="height: 100%; object-fit: cover; min-height: 300px;">
+                </div>
+                <div class="content-text" style="padding: 20px;">
+                    <h3>🎭 โปรแกรมชมการแสดงช้าง</h3>
+                    <p><strong>ระยะเวลา:</strong> 2-3 ชั่วโมง</p>
+                    <p><strong>กิจกรรมไฮไลท์:</strong></p>
+                    <ul style="margin-top: 10px; margin-bottom: 15px;">
+                        <li>✓ ชมการแสดงความสามารถของช้าง</li>
+                        <li>✓ เรียนรู้ประวัติและความสำคัญของช้างไทย</li>
+                        <li>✓ ถ่ายภาพกับช้าง</li>
+                        <li>✓ ให้อาหารช้าง</li>
+                    </ul>
+                    <span class="price-tag">ราคา: 200-300 บาท</span>
+                </div>
+            </div>
+
+            <div class="content-wrapper reverse program-card">
+                <div class="content-image">
+                    <img src="images/changthai2.jpg" alt="อาบน้ำช้าง" style="height: 100%; object-fit: cover; min-height: 300px;">
+                </div>
+                <div class="content-text" style="padding: 20px;">
+                    <h3>🛁 โปรแกรมอาบน้ำช้าง</h3>
+                    <p><strong>ระยะเวลา:</strong> ครึ่งวัน (4-5 ชั่วโมง)</p>
+                    <p><strong>กิจกรรมไฮไลท์:</strong></p>
+                    <ul style="margin-top: 10px; margin-bottom: 15px;">
+                        <li>✓ เรียนรู้เกี่ยวกับช้างและการดูแล</li>
+                        <li>✓ ให้อาหารช้าง</li>
+                        <li>✓ อาบน้ำช้างในแม่น้ำ</li>
+                        <li>✓ เดินเล่นกับช้างในธรรมชาติ</li>
+                        <li>✓ อาหารกลางวันรวมอยู่ในโปรแกรม</li>
+                    </ul>
+                    <span class="price-tag">ราคา: 1,500-2,000 บาท</span>
+                </div>
+            </div>
+
+            <div class="content-wrapper" style="margin-top: 60px;">
+                <div class="content-image">
+                    <img src="images/changthai6.jpg" alt="ลูกช้างน้อย" style="background-color: #ddd;">
+                </div>
+                <div class="content-text">
+                    <h3>ข้อมูลสำหรับผู้เยี่ยมชม</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><strong>📍 ที่อยู่:</strong> ตำบลห้างฉัตร อำเภอห้างฉัตร จังหวัดลำปาง</li>
+                        <li style="margin-bottom: 10px;"><strong>⏰ เวลาเปิด-ปิด:</strong> ทุกวัน 08:00 - 17:00 น.</li>
+                        <li style="margin-bottom: 10px;"><strong>💰 ค่าเข้าชม:</strong> 50 บาท (ไม่รวมกิจกรรม)</li>
+                        <li style="margin-bottom: 10px;"><strong>🚗 การเดินทาง:</strong> ห่างจากตัวเมืองลำปางประมาณ 37 กม. ใช้เวลาเดินทางประมาณ 45 นาที</li>
+                        <li style="margin-bottom: 10px;"><strong>📞 จองล่วงหน้า:</strong> แนะนำจองกิจกรรมล่วงหน้า โดยเฉพาะในช่วงวันหยุด</li>
+                        <li style="margin-bottom: 10px;"><strong>👕 เตรียมตัว:</strong> ใส่เสื้อผ้าสบาย รองเท้าหุ้มส้น เตรียมเสื้อผ้าสำรองหากเข้าร่วมกิจกรรมอาบน้ำช้าง</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box tip-box">
+                <h3>💡 เคล็ดลับสำหรับการเยี่ยมชม</h3>
+                <ul>
+                    <li>มาเช้าเพื่อหลีกเลี่ยงแดดแรงและได้เวลาทำกิจกรรมมากขึ้น</li>
+                    <li>ใส่เสื้อผ้าที่สบายและเหมาะกับการทำกิจกรรมกลางแจ้ง</li>
+                    <li>นำกล้องถ่ายรูปมาบันทึกความทรงจำ</li>
+                    <li>ปฏิบัติตามคำแนะนำของเจ้าหน้าที่เพื่อความปลอดภัย</li>
+                    <li>เคารพและรักษาสิ่งแวดล้อม ไม่ทิ้งขยะ</li>
+                    <li>ควรจองกิจกรรมล่วงหน้า โดยเฉพาะช่วงสุดสัปดาห์และวันหยุดนักขัตฤกษ์</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h2 class="section-title">บรรยากาศศูนย์อนุรักษ์ช้าง</h2>
+                <div class="gallery">
+                    <img src="images/changthai1.jpg" alt="บรรยากาศ 1" style="background-color: #eee;">
+                    <img src="images/changthai2.jpg" alt="บรรยากาศ 2" style="background-color: #eee;">
+                    <img src="images/changthai3.jpg" alt="บรรยากาศ 3" style="background-color: #eee;">
+                </div>
+            </div>
+
+            <div style="margin-top: 60px; text-align: center;">
+                <a href="kad-kong-ta.html" class="btn btn-outline">← แหล่งท่องเที่ยวก่อนหน้า</a>
+                <a href="contact.html" class="btn">ติดต่อเรา →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>เกี่ยวกับเรา</h3>
+                    <p>เว็บไซต์ท่องเที่ยวลำปาง ให้ข้อมูลแหล่งท่องเที่ยวและวัฒนธรรมในจังหวัดลำปาง</p>
+                </div>
+                <div class="footer-section">
+                    <h3>เมนูหลัก</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="wat-phra-that.html">วัดพระธาตุลำปางหลวง</a></li>
+                        <li><a href="elephant-center.html">ศูนย์อนุรักษ์ช้าง</a></li>
+                        <li><a href="contact.html">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <p>Facebook | Instagram | Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ท่องเที่ยวลำปาง. สร้างด้วย ❤️ โดยนักเรียน ป.6</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
